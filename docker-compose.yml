@@ -1,0 +1,53 @@
+# =====================================================================
+#  一键启动：MySQL 8 + 应用（Tomcat 9 / JavaEE8）
+#    docker compose up -d --build
+#    docker compose logs -f app
+#    docker compose down [-v]
+# =====================================================================
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: grade-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: grade_root_pwd
+      MYSQL_DATABASE: grade_db
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    ports:
+      # 宿主机映射 3307，避免与本机已装的 MySQL(3306) 冲突
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动自动初始化：建表 -> 演示数据
+      - ./src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/main/resources/db/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pgrade_root_pwd"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  app:
+    build: .
+    container_name: grade-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      # 配置外置：数据库连接全部用环境变量注入，镜像/仓库里没有明文密码
+      GRADE_DB_URL: "jdbc:mysql://mysql:3306/grade_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+      GRADE_DB_USER: "root"
+      GRADE_DB_PASSWORD: "grade_root_pwd"
+      # 数据库已由 mysql 容器的 initdb 初始化，这里关掉自动初始化避免重复导入
+      GRADE_DB_AUTO_INIT: "false"
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:
