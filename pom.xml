@@ -10,7 +10,7 @@
     <packaging>war</packaging>
 
     <name>grade-manager</name>
-    <description>班级学生成绩管理系统（Java EE：Servlet + JSP + JSTL + JDBC + DAO）</description>
+    <description>班级学生成绩管理系统（JavaEE8 / javax.* / Tomcat9 / JDK8 / Maven / MySQL8）</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -20,7 +20,8 @@
     </properties>
 
     <dependencies>
-        <!-- Servlet 4.0：由 Tomcat 9 提供，仅编译期使用 -->
+        <!-- Servlet 4.0（javax.servlet.*）：由 Tomcat 9 提供，仅编译期使用。
+             技术基线锁定 JavaEE 8，禁止引入 jakarta.* 与 Tomcat 10+。 -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
@@ -28,7 +29,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- JSP 2.3：同样由容器提供 -->
+        <!-- JSP 2.3：同样由 Tomcat 9 提供 -->
         <dependency>
             <groupId>javax.servlet.jsp</groupId>
             <artifactId>javax.servlet.jsp-api</artifactId>
@@ -36,21 +37,14 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- JSTL 1.2：JSP 页面里的标签库（c:forEach / c:if / fmt:formatNumber 等） -->
+        <!-- JSTL 1.2：JSP 页面标签库（c:forEach / c:if / c:url / c:out 等） -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>jstl</artifactId>
             <version>1.2</version>
         </dependency>
 
-        <!-- H2：嵌入式数据库，随 war 一起发布，开箱即用 -->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <version>2.1.214</version>
-        </dependency>
-
-        <!-- MySQL 驱动：切到 MySQL 时使用（db.properties 中启用） -->
+        <!-- MySQL 8 驱动：技术基线数据库 -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
