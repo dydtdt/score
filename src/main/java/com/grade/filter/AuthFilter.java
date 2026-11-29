@@ -22,9 +22,10 @@ import java.io.IOException;
  */
 public class AuthFilter implements Filter {
 
-    /** 完全等值放行的路径（登录页、根路径、静态资源入口等） */
+    /** 完全等值放行的路径（登录页、根路径、健康检查、Servlet 演示等） */
     private static final String[] PUBLIC_EXACT = {
-            "/", "/index.jsp", "/login", "/logout", "/favicon.ico"
+            "/", "/index.jsp", "/login", "/logout", "/favicon.ico",
+            "/hello", "/health"
     };
 
     /** 前缀放行的路径（静态资源目录） */

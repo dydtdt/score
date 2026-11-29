@@ -108,6 +108,37 @@
         <url-pattern>/student/scores</url-pattern>
     </servlet-mapping>
 
+    <!-- 成绩变更审计（业务规则：修改成绩必须记录修改人） -->
+    <servlet>
+        <servlet-name>auditServlet</servlet-name>
+        <servlet-class>com.grade.web.AuditServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>auditServlet</servlet-name>
+        <url-pattern>/teacher/audit</url-pattern>
+    </servlet-mapping>
+
+    <!-- 实验一：Servlet 生命周期演示（/hello） -->
+    <servlet>
+        <servlet-name>helloServlet</servlet-name>
+        <servlet-class>com.grade.web.HelloServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>helloServlet</servlet-name>
+        <url-pattern>/hello</url-pattern>
+    </servlet-mapping>
+
+    <!-- 部署加固：健康检查端点（/health） -->
+    <servlet>
+        <servlet-name>healthServlet</servlet-name>
+        <servlet-class>com.grade.web.HealthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>healthServlet</servlet-name>
+        <url-pattern>/health</url-pattern>
+    </servlet-mapping>
+
     <!-- ==================== 其他配置 ==================== -->
     <session-config>
         <session-timeout>60</session-timeout>
