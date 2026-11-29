@@ -4,6 +4,7 @@
 --       学生/课程的 id 由自增主键顺序生成，因此请勿单独重排下面的插入顺序。
 -- =====================================================================
 
+DELETE FROM t_score_audit;
 DELETE FROM t_score;
 DELETE FROM t_user;
 DELETE FROM t_student;
