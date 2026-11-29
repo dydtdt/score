@@ -75,6 +75,20 @@ set "GRADE_DB_PASSWORD=你的密码"
 set "CATALINA_OPTS=%CATALINA_OPTS% -Dfile.encoding=UTF-8"
 ```
 
+### 本机私有覆盖（可选，本地开发最省事）
+
+不想每次在 IDE 运行配置里配环境变量时，可以在 `src/main/resources/` 下新建
+**`db-local.properties`**（该文件已在 `.gitignore` 中排除，**不会进仓库**），只写要覆盖的项：
+
+```properties
+db.password=你的密码
+```
+
+启动顺序：`db-local.properties` 覆盖 `db.properties` 模板 → 再做 `${环境变量:默认值}` 解析。
+`/health` 里的 `"localConfigOverride": true` 表示已加载该文件。
+
+> 部署到服务器时仍建议用环境变量，`db-local.properties` 只用于本机开发。
+
 ---
 
 ## 3. 构建

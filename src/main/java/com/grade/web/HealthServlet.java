@@ -48,6 +48,7 @@ public class HealthServlet extends HttpServlet {
         data.put("jdbcDriver", DbUtil.getDriver());
         data.put("jdbcUrl", DbUtil.getUrl());
         data.put("autoInit", Boolean.valueOf(DbUtil.isAutoInit()));
+        data.put("localConfigOverride", Boolean.valueOf(DbUtil.isLocalOverride()));
         data.put("contextPath", req.getContextPath().isEmpty() ? "/" : req.getContextPath());
 
         resp.setContentType("application/json;charset=UTF-8");

@@ -11,6 +11,9 @@ target/
 *.log
 logs/
 
+# 本机私有配置（含数据库密码，绝不提交）
+src/main/resources/db-local.properties
+
 # 系统文件
 .DS_Store
 Thumbs.db

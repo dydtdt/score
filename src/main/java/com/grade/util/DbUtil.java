@@ -28,6 +28,8 @@ import java.util.regex.Pattern;
 public final class DbUtil {
 
     private static final String CONFIG_FILE = "db.properties";
+    /** 可选的本机私有覆盖文件（已在 .gitignore 中排除，绝不进仓库），用于本地填密码 */
+    private static final String LOCAL_CONFIG_FILE = "db-local.properties";
     private static final String SCHEMA_SCRIPT = "db/schema.sql";
     private static final String DATA_SCRIPT = "db/data.sql";
 
@@ -39,6 +41,7 @@ public final class DbUtil {
     private static String password;
     private static String driver;
     private static boolean autoInit;
+    private static boolean localOverride;
 
     static {
         try {
@@ -58,6 +61,16 @@ public final class DbUtil {
                 throw new IOException("classpath 根目录下找不到 " + CONFIG_FILE);
             }
             props.load(new InputStreamReader(in, StandardCharsets.UTF_8));
+        }
+        // 本机私有覆盖（可选）：存在 db-local.properties 时用它覆盖模板中的值，
+        // 方便本地开发直接填密码，同时保证密码不进 Git 仓库。
+        try (InputStream in = DbUtil.class.getClassLoader().getResourceAsStream(LOCAL_CONFIG_FILE)) {
+            if (in != null) {
+                Properties local = new Properties();
+                local.load(new InputStreamReader(in, StandardCharsets.UTF_8));
+                props.putAll(local);
+                localOverride = true;
+            }
         }
         driver = resolve(props.getProperty("db.driver", "com.mysql.cj.jdbc.Driver")).trim();
         url = resolve(props.getProperty("db.url", "")).trim();
@@ -137,6 +150,11 @@ public final class DbUtil {
 
     public static boolean isAutoInit() {
         return autoInit;
+    }
+
+    /** 是否加载了本机私有覆盖文件 db-local.properties */
+    public static boolean isLocalOverride() {
+        return localOverride;
     }
 
     private static boolean tableExists(String table) {
