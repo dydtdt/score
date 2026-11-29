@@ -56,6 +56,8 @@ public class MyScoreServlet extends BaseServlet {
         req.setAttribute("totalCount", Integer.valueOf(rows.size()));
         req.setAttribute("avgScore", Double.valueOf(entered == 0 ? 0 : Math.round(sum * 10 / entered) / 10.0));
         req.setAttribute("passRate", Double.valueOf(entered == 0 ? 0 : Math.round(passed * 1000.0 / entered) / 10.0));
+        // 业务规则可追溯：学生可以看到自己成绩的最近变更（谁在什么时候改成了多少分）
+        req.setAttribute("auditList", new com.grade.dao.ScoreAuditDao().findRecentByStudent(studentId, 5));
         req.setAttribute("active", "my");
         forward(req, resp, "student/my-scores.jsp");
     }

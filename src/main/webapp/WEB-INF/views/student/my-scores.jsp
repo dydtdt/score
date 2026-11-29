@@ -152,4 +152,45 @@
     </c:choose>
 </div>
 
+<c:if test="${not empty auditList}">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>我的成绩变更记录</h3>
+                <div class="desc">成绩每次被修改都会记录操作人与修改前后的分数，可由学生本人追溯</div>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data">
+                <thead>
+                <tr>
+                    <th>操作时间</th>
+                    <th>课程</th>
+                    <th class="center">动作</th>
+                    <th class="center">修改前</th>
+                    <th class="center">修改后</th>
+                    <th>操作人</th>
+                </tr>
+                </thead>
+                <tbody>
+                <c:forEach items="${auditList}" var="a">
+                    <tr>
+                        <td class="mono nowrap">${a.operateTime}</td>
+                        <td><c:out value="${a.cname}"/></td>
+                        <td class="center">
+                            <span class="badge ${a.action == 'CREATE' ? 'badge-pass' : (a.action == 'UPDATE' ? 'badge-warn' : 'badge-fail')}">
+                                <c:out value="${a.actionText}"/>
+                            </span>
+                        </td>
+                        <td class="center mono">${a.oldScoreText}</td>
+                        <td class="center mono"><b>${a.newScoreText}</b></td>
+                        <td><c:out value="${a.operatorName}"/></td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</c:if>
+
 <%@ include file="../common/footer.jsp" %>
