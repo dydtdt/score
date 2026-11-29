@@ -41,6 +41,9 @@
                 <a class="nav-item ${active == 'stats' ? 'active' : ''}" href="${ctx}/teacher/stats">
                     <span class="ico">📊</span>统计分析
                 </a>
+                <a class="nav-item ${active == 'audit' ? 'active' : ''}" href="${ctx}/teacher/audit">
+                    <span class="ico">🕘</span>变更记录
+                </a>
             </c:when>
             <c:otherwise>
                 <a class="nav-item ${active == 'my' ? 'active' : ''}" href="${ctx}/student/scores">
