@@ -80,7 +80,7 @@ public class ScoreServlet extends BaseServlet {
             }
         }
 
-        String message = scoreService.saveBatch(courseId, inputs);
+        String message = scoreService.saveBatch(courseId, inputs, currentUser(req));
         flash(req, "success", message);
         redirect(req, resp, "/teacher/scores?courseId=" + courseId + "&className=" + encode(className));
     }
