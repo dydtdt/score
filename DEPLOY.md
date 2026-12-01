@@ -16,6 +16,22 @@
 | Tomcat | **9.0.x** | 解压目录下 `bin/version.bat` |
 | 端口 | 8080（应用）、3306（MySQL） | `netstat -ano \| findstr :8080` |
 
+### 0.1 一键自检（强烈建议先跑）
+
+`at
+tools\check-env.bat
+`
+
+它会在你丢 WAR 之前检查 5 件事，任何一项 [FAIL] 都不要继续往下做：
+
+1. `JAVA_HOME` 是否有 java（有 javac 才能自己构建）；
+2. **`%CATALINA_HOME%\lib\servlet-api.jar` 里是否含 `javax/servlet`**——这是最容易踩的坑：
+   Tomcat 10/11 只提供 `jakarta.servlet`，本 WAR 放上去会立刻报
+   `NoClassDefFoundError: javax/servlet/ServletContextListener`，页面 404；
+3. `target\grade-manager.war` 是否已构建；
+4. 3306 是否在监听；
+5. 提醒建库与注入账号密码。
+
 容器方式（推荐给"零环境"的验收人）：只需 **Docker Desktop**，其余全部由镜像提供。
 
 ---
@@ -193,6 +209,7 @@ docker compose down -v       # 停止并清空数据卷（重新初始化演示�
 | `Communications link failure` / `Connection refused` | MySQL 没启动或端口不对 | `netstat -ano \| findstr :3306`；Docker 方式用 `3307` |
 | 页面 404、`webapps` 里看不到应用 | WAR 未解压/上下文路径不同 | 看 `<TOMCAT>/logs/catalina.*.log`；确认访问路径为 `/grade-manager/` |
 | 报 `jakarta.servlet.*` 找不到 | 用了 Tomcat 10/11 | 换回 **Tomcat 9.0.x**（本项目是 `javax.servlet`） |
+| 启动失败、日志 `NoClassDefFoundError: javax/servlet/ServletContextListener`，`/health` 返回 **404** | 同上：容器是 Tomcat 10/11（只有 jakarta 实现），上下文 `Context[/grade-manager]` 启动失败 | 换 Tomcat 9.0.x；先用 `tools\check-env.bat` 的第 2 项确认 `servlet-api.jar` 是否含 `javax/servlet` |
 | 页面中文乱码 | 数据库字符集不是 utf8mb4 | 重建库时指定 `utf8mb4`；JSP 已用 `<jsp-config>` 统一 UTF-8 |
 | `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | 驱动没打进 WAR | 确认 `pom.xml` 有 `mysql-connector-java`，重新 `mvn clean package` |
 | 修改成绩后「变更记录」为空 | 数据库缺少 `t_score_audit` 表 | 重新执行 `schema.sql`，或删库让 `db.autoInit` 重建 |
