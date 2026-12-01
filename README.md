@@ -146,12 +146,11 @@ IDEA 方式：`Open → pom.xml` → SDK 选 1.8 → Tomcat Server(Local) → �
 | 项目 | 状态 | 证据 / 说明 |
 | --- | --- | --- |
 | 我方部署搭档项目 | **成功**（2026-12-01） | 对方仓库仍为空，改用其提供的源码包；全新目录 `D:\labkb-deploy-test` → `build.ps1`（JDK 25，55 个 .java → 62 class，labkb.war 2.56MB）→ Tomcat 11.0.20 独立实例（8091）→ `/labkb/api/health` 返回 `db=up, dbCheck=1` → admin/123456 登录成功；详见实验六第五、六节 |
-| 搭档部署我方项目 | **待对方提供证据** | 需对方给出：OS/JDK/Tomcat/MySQL 版本、部署结果（成功 / 部分成功 / 未成功）+ 说明、截图或 issue 链接 |
+| 搭档部署我方项目 | **未成功（环境不匹配）** | 对方在其 Windows 11 + **Tomcat 11.0.22** + JDK 25 + MySQL 9.7 环境中按 DEPLOY.md 尝试：`mvn package` 成功（grade-manager.war 约 4.4MB），但 Tomcat 11 只提供 `jakarta.servlet`，启动即报 `NoClassDefFoundError: javax/servlet/ServletContextListener`，`/grade-manager/health` 返回 404，且未创建 `grade_db`；对方已出具《部署验收记录》。该结果恰好印证本课程基线（javax / Tomcat 9 / JDK 8）的必要性 |
 | 本项目在本机的陌生视角自测 | **成功** | 全新目录 clone → mvn package → 独立 CATALINA_BASE 启动 → /health 返回 status=UP、database=UP（仅作过渡证据，不冒充对方结果） |
 | 可复现性评分（1—5） | **4 / 5** | 其 README + docs/04-部署与演示.md 信息齐全（版本要求、三种部署方式、`-Dlab.*` 参数、H2 位置）；扣 1 分因端口写死 8080、且代码未推 GitHub、未标注与课程基线（javax/Tomcat9/JDK8）的差异 |
 
-> 待对方材料齐备后，此处将改写为确定结论，例如：
-> `本项目已由何远毅在【Windows 11 + JDK8 + Tomcat9 + MySQL8】中按 DEPLOY.md 独立部署成功，附录：<部署记录/issue/截图>`
+> 结论（2026-12-01）：我方已在 Tomcat 11.0.20 + JDK 25 环境中成功部署对方项目；对方在我方仓库上的部署因容器命名空间不匹配（jakarta vs javax）未成功，详见实验七第十二节的验收记录。
 
 ---
 
