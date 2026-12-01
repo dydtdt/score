@@ -145,10 +145,10 @@ IDEA 方式：`Open → pom.xml` → SDK 选 1.8 → Tomcat Server(Local) → �
 
 | 项目 | 状态 | 证据 / 说明 |
 | --- | --- | --- |
-| 我方部署搭档项目 | **待执行** | 对方仓库当前为空（size=0KB，无任何提交），暂无可 clone 的源码；已准备部署计划（独立 CATALINA_BASE + 8091 端口、按其 /labkb_war_exploded/ 上下文访问、演示账号 admin/123456），对方推送后立即补做 |
+| 我方部署搭档项目 | **成功**（2026-12-01） | 对方仓库仍为空，改用其提供的源码包；全新目录 `D:\labkb-deploy-test` → `build.ps1`（JDK 25，55 个 .java → 62 class，labkb.war 2.56MB）→ Tomcat 11.0.20 独立实例（8091）→ `/labkb/api/health` 返回 `db=up, dbCheck=1` → admin/123456 登录成功；详见实验六第五、六节 |
 | 搭档部署我方项目 | **待对方提供证据** | 需对方给出：OS/JDK/Tomcat/MySQL 版本、部署结果（成功 / 部分成功 / 未成功）+ 说明、截图或 issue 链接 |
 | 本项目在本机的陌生视角自测 | **成功** | 全新目录 clone → mvn package → 独立 CATALINA_BASE 启动 → /health 返回 status=UP、database=UP（仅作过渡证据，不冒充对方结果） |
-| 可复现性评分（1—5） | 待对方 DEPLOY.md 提供后评 | 评分维度：环境前提、构建命令、数据库初始化、上下文与端口、验证方式、常见问题 |
+| 可复现性评分（1—5） | **4 / 5** | 其 README + docs/04-部署与演示.md 信息齐全（版本要求、三种部署方式、`-Dlab.*` 参数、H2 位置）；扣 1 分因端口写死 8080、且代码未推 GitHub、未标注与课程基线（javax/Tomcat9/JDK8）的差异 |
 
 > 待对方材料齐备后，此处将改写为确定结论，例如：
 > `本项目已由何远毅在【Windows 11 + JDK8 + Tomcat9 + MySQL8】中按 DEPLOY.md 独立部署成功，附录：<部署记录/issue/截图>`
